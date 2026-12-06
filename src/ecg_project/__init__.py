@@ -1,0 +1,1 @@
+"""Egyvezetékes EKG ritmusosztályozó projekt."""

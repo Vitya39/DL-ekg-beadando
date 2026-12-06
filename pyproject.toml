@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecg-project"
+version = "0.1.0"
+description = "Egyvezetékes EKG ritmusosztályozás mélytanulással (PhysioNet 2017 + Apple Watch külső teszt)"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.2",
+    "scipy>=1.15",
+    "pandas>=2.2",
+    "wfdb>=4.2",
+    "matplotlib>=3.10",
+    "scikit-learn>=1.6",
+    "pyyaml>=6.0",
+    "tqdm>=4.67",
+    "ipykernel>=6.29",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.9",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"

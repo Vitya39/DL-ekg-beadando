@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data and model artifacts
+data/*
+!data/.gitkeep
+data/raw/*
+data/processed/*
+data/external/*
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+mlruns/
+wandb/
+.zed/
+
