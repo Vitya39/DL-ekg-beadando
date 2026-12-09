@@ -147,6 +147,7 @@ def train_one_epoch(
     criterion: nn.Module,
     optimizer: Optimizer,
     device: torch.device,
+    grad_clip_norm: float | None = None,
 ) -> tuple[float, float]:
     """Lefuttat egy tanító epochot, visszatérve az `(átlag_loss, pontosság)` párral."""
     model.train()
@@ -162,6 +163,8 @@ def train_one_epoch(
         logits = model(signals)
         loss = criterion(logits, labels)
         loss.backward()
+        if grad_clip_norm is not None:
+            nn.utils.clip_grad_norm_(model.parameters(), grad_clip_norm)
         optimizer.step()
 
         batch_size = labels.size(0)
@@ -245,6 +248,7 @@ def fit_model(
     epochs: int,
     patience: int,
     checkpoint_path: Path,
+    grad_clip_norm: float | None = None,
 ) -> dict[str, list[float]]:
     """Teljes tanítási ciklus early stoppinggal és a legjobb modell mentésével."""
     ckpt_path = Path(checkpoint_path)
@@ -262,7 +266,14 @@ def fit_model(
     no_improve = 0
 
     for epoch in range(1, epochs + 1):
-        train_loss, train_acc = train_one_epoch(model, train_loader, criterion, optimizer, device)
+        train_loss, train_acc = train_one_epoch(
+            model,
+            train_loader,
+            criterion,
+            optimizer,
+            device,
+            grad_clip_norm=grad_clip_norm,
+        )
         val_metrics = evaluate_loader(model, val_loader, criterion, device)
 
         val_loss = float(val_metrics["loss"])

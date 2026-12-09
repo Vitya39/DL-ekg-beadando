@@ -12,6 +12,7 @@ def plot_accuracy_per_epoch(
     history: dict[str, list[float]],
     output_path: Path,
     target_accuracy: float = 0.80,
+    title: str = "Pontosság alakulása epochonként (1D CNN)",
 ) -> Path:
     """Epochonkénti train és val pontosság ábra 80%-os célvonallal és értékkiiírással.
 
@@ -19,6 +20,7 @@ def plot_accuracy_per_epoch(
         history: Tanítási történet `train_acc` és `val_acc` kulcsokkal (0..1 tartományban).
         output_path: Mentendő PNG fájl útvonala.
         target_accuracy: Referenciavonal értéke 0..1 skálán (alapértelmezett: 0.80).
+        title: Az ábra címe.
 
     Returns:
         A lementett ábra útvonala (`Path`).
@@ -86,7 +88,7 @@ def plot_accuracy_per_epoch(
             zorder=5,
         )
 
-    ax.set_title("Pontosság alakulása epochonként (1D CNN)", fontsize=13, pad=12)
+    ax.set_title(title, fontsize=13, pad=12)
     ax.set_xlabel("Epoch", fontsize=11)
     ax.set_ylabel("Pontosság (%)", fontsize=11)
     ax.set_xticks(epochs)

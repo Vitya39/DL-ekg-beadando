@@ -1,0 +1,18 @@
+# 4. fázis – 1D ResNet + BiGRU hibrid modell tanítási konfiguráció
+
+seed: 42
+epochs: 35
+batch_size: 64
+learning_rate: 1.0e-3
+weight_decay: 1.0e-4
+dropout: 0.3
+gru_hidden: 128
+gru_layers: 2
+grad_clip_norm: 1.0
+label_smoothing: 0.05
+use_class_weights: false
+early_stopping_patience: 8
+lr_scheduler_factor: 0.5
+lr_scheduler_patience: 3
+num_classes: 4
+target_accuracy: 0.80
