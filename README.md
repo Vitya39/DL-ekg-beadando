@@ -1,5 +1,7 @@
 # DL-ekg-beadando
 
+*Készítette: Nagy Viktor*
+
 NJE Mély tanulás gyakorlati beadandó — egyvezetékes EKG-felvételek automatikus ritmusosztályozása (pitvarfibrilláció detektálás) PyTorch alapú neurális hálózatokkal, független belső teszteléssel, hibaelemzéssel, Grad-CAM interpretálhatósággal és Apple Watch külső kiértékeléssel.
 
 ---
@@ -216,4 +218,4 @@ streamlit run app.py
 ## 10. MI-eszközök használatának dokumentálása
 
 * **Használt eszköz:** Antigravity (Google DeepMind) — mentorálás, projekttervezés, moduláris forráskód (`src/ecg_project/`, `scripts/`, `app.py`), `pytest` egységtesztek és vizualizációs függvények kialakítása.
-* **Ellenőrzés és megértés:** Minden előfeldolgozási döntés (szivárgásmentes felosztás, 9 mp-es ablakozás, `sosfiltfilt`, robusztus skálázás), hálózati architektúra (`SimpleEcgCNN`, `ResNetBiGRU`, `SpectrogramResNet18`), kísérleti eredmény (underfitting / overfitting, Feature Extraction vs. Fine-Tuning) és végső teszt/hibaelemzési eredmény emberi felülvizsgálattal, reprodukálható YAML konfigokkal és 123 automatizált teszttel lett ellenőrizve.
+* **Ellenőrzés és megértés:** Minden előfeldolgozási döntés (szivárgásmentes felosztás, 9 mp-es ablakozás, `sosfiltfilt`, robusztus skálázás), hálózati architektúra (`SimpleEcgCNN`, `ResNetBiGRU`, `SpectrogramResNet18`), kísérleti eredmény (underfitting / overfitting, Feature Extraction vs. Fine-Tuning) és végső teszt/hibaelemzési eredmény emberi felülvizsgálattal, reprodukálható YAML konfigokkal és automatizált tesztekkel lett ellenőrizve.
