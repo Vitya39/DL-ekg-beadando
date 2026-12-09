@@ -1,0 +1,20 @@
+# Python 3.13.5 – DL-ekg-beadando függőségek
+# Telepítés: pip install -r requirements.txt
+# (NVIDIA GPU nélküli gépen a +cu128 utótag és a --extra-index-url sor elhagyható.)
+
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# Mélytanulás (PyTorch CUDA 12.8)
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+torchaudio==2.11.0+cu128
+
+# Adatfeldolgozás, jelfeldolgozás, gépi tanulás
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.1.2
+scikit-learn==1.9.1
+wfdb==6.1.0
+matplotlib==3.11.2
+PyYAML==6.0.4
+tqdm==4.70.1
