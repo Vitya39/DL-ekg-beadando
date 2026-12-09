@@ -1,4 +1,4 @@
-"""Egységtesztek a 3. fázis 1D CNN modelljéhez, tanítójához és ábráihoz."""
+"""Egységtesztek az 1D CNN modellhez, tanítóhoz és ábrákhoz."""
 
 from pathlib import Path
 

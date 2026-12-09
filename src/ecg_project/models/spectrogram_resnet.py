@@ -70,6 +70,49 @@ def signal_to_spectrogram(
     return resized.repeat(1, 3, 1, 1)
 
 
+def apply_spec_augment(
+    spec: torch.Tensor,
+    max_freq_mask: int = 16,
+    max_time_mask: int = 20,
+) -> torch.Tensor:
+    """Egyszerű 2D SpecAugment: véletlen frekvencia- és időmaszkolás `[B, C, H, W]` tenzoron.
+
+    Args:
+        spec: `[B, C, H, W]` alakú 2D spektrogram tenzor.
+        max_freq_mask: Maximális vízszintes frekvenciasáv-szélesség pixelben (>= 0).
+        max_time_mask: Maximális függőleges idősáv-szélesség pixelben (>= 0).
+
+    Returns:
+        Új, nem helyben módosított `[B, C, H, W]` tenzor a maszkolt sávokkal.
+
+    Raises:
+        ValueError: Ha a bemenet nem 4D vagy valamely maszkszélesség negatív.
+    """
+    if spec.ndim != 4:
+        raise ValueError(f"A spektrogram alakjának [B, C, H, W]-nek kell lennie, kapott: {tuple(spec.shape)}.")
+    if max_freq_mask < 0 or max_time_mask < 0:
+        raise ValueError("A max_freq_mask és max_time_mask nem lehet negatív.")
+
+    out = spec.clone()
+    _, _, height, width = out.shape
+
+    freq_limit = min(max_freq_mask, height)
+    if freq_limit > 0:
+        freq_w = int(torch.randint(0, freq_limit + 1, (1,)).item())
+        if freq_w > 0:
+            f0 = int(torch.randint(0, height - freq_w + 1, (1,)).item())
+            out[:, :, f0 : f0 + freq_w, :] = 0.0
+
+    time_limit = min(max_time_mask, width)
+    if time_limit > 0:
+        time_w = int(torch.randint(0, time_limit + 1, (1,)).item())
+        if time_w > 0:
+            t0 = int(torch.randint(0, width - time_w + 1, (1,)).item())
+            out[:, :, :, t0 : t0 + time_w] = 0.0
+
+    return out
+
+
 class SpectrogramResNet18(nn.Module):
     """1D EKG jelből on-the-fly 2D spektrogramot készítő ImageNet ResNet18 osztályozó.
 
@@ -85,6 +128,7 @@ class SpectrogramResNet18(nn.Module):
         dropout: float = 0.3,
         fs: float = 300.0,
         image_size: tuple[int, int] = (128, 128),
+        spec_augment: bool = False,
     ) -> None:
         """Inicializálja a ResNet18 gerincet és az új osztályozó fejet.
 
@@ -95,6 +139,7 @@ class SpectrogramResNet18(nn.Module):
             dropout: Dropout arány a klasszifikációs fejben (`0.0 <= dropout < 1.0`).
             fs: EKG mintavételezési frekvencia Hz-ben (> 0).
             image_size: A ResNet18 bemeneti spektrogram mérete `(H, W)`.
+            spec_augment: Ha `True`, tanítás közben 2D SpecAugment maszkolást alkalmaz.
 
         Raises:
             ValueError: Ha bármely hiperparaméter érvénytelen tartományba esik.
@@ -111,6 +156,7 @@ class SpectrogramResNet18(nn.Module):
 
         self.fs = fs
         self.image_size = image_size
+        self.spec_augment = spec_augment
 
         weights = ResNet18_Weights.DEFAULT if pretrained else None
         self.backbone = resnet18(weights=weights)
@@ -128,7 +174,33 @@ class SpectrogramResNet18(nn.Module):
         for param in self.backbone.fc.parameters():
             param.requires_grad = True
 
+    def unfreeze_layers(self, layer_names: tuple[str, ...] | list[str]) -> None:
+        """Csak a megadott ResNet18 rétegeket és az `fc` fejet hagyja taníthatóként.
+
+        Args:
+            layer_names: Feloldandó gyermek modulok nevei (pl. `["layer3", "layer4"]`).
+
+        Raises:
+            ValueError: Ha ismeretlen rétegnév szerepel a listában.
+        """
+        children = dict(self.backbone.named_children())
+        unknown = [name for name in layer_names if name not in children]
+        if unknown:
+            raise ValueError(
+                f"Ismeretlen ResNet18 réteg(ek): {unknown}. Elérhető: {list(children)}"
+            )
+
+        for param in self.backbone.parameters():
+            param.requires_grad = False
+        for name in layer_names:
+            for param in children[name].parameters():
+                param.requires_grad = True
+        for param in self.backbone.fc.parameters():
+            param.requires_grad = True
+
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         """Előrecsatolás: `[B, 1, L]` -> 2D spektrogram `[B, 3, H, W]` -> `[B, num_classes]`."""
         spec = signal_to_spectrogram(x, fs=self.fs, image_size=self.image_size)
+        if self.training and self.spec_augment:
+            spec = apply_spec_augment(spec)
         return self.backbone(spec)

@@ -1,4 +1,4 @@
-# 4b. fázis – 2D Spektrogram + ImageNet ResNet18 transfer learning konfiguráció
+# 2D Spektrogram + ImageNet ResNet18 transfer learning konfiguráció
 
 seed: 42
 num_classes: 4

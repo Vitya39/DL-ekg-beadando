@@ -1,4 +1,4 @@
-# 4. fázis – 1D ResNet + BiGRU hibrid modell tanítási konfiguráció
+# 1D ResNet + BiGRU hibrid modell tanítási konfiguráció
 
 seed: 42
 epochs: 35

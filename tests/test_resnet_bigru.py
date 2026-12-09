@@ -1,4 +1,4 @@
-"""Egységtesztek a 4. fázis 1D ResNet + BiGRU modelljéhez és tanítási kiegészítéseihez."""
+"""Egységtesztek az 1D ResNet + BiGRU modellhez és tanítási kiegészítésekhez."""
 
 from pathlib import Path
 

@@ -1,4 +1,4 @@
-# 3. fázis – Egyszerű 1D CNN tanítási konfiguráció
+# Egyszerű 1D CNN tanítási konfiguráció
 
 seed: 42
 epochs: 25
