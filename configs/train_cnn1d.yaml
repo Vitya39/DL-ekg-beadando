@@ -1,0 +1,14 @@
+# 3. fázis – Egyszerű 1D CNN tanítási konfiguráció
+
+seed: 42
+epochs: 25
+batch_size: 64
+learning_rate: 1.0e-3
+weight_decay: 1.0e-4
+dropout: 0.3
+early_stopping_patience: 6
+use_class_weights: true
+lr_scheduler_factor: 0.5
+lr_scheduler_patience: 2
+num_classes: 4
+target_accuracy: 0.80
