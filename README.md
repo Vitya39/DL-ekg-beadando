@@ -2,6 +2,8 @@
 
 *Készítette: Nagy Viktor*
 
+**FIGYELEM: A projekt csak oktatási céllal készült, diagnosztizálásra nem alkalmazható!**
+
 NJE Mély tanulás gyakorlati beadandó — egyvezetékes EKG-felvételek automatikus ritmusosztályozása (pitvarfibrilláció detektálás) PyTorch alapú neurális hálózatokkal, független belső teszteléssel, hibaelemzéssel, Grad-CAM interpretálhatósággal és Apple Watch külső kiértékeléssel.
 
 ---
