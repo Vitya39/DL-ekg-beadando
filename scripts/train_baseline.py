@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
 import yaml
@@ -19,6 +20,7 @@ DEFAULT_CONFIG_PATH = PROJECT_ROOT / "configs" / "preprocessing.yaml"
 DEFAULT_SPLITS_CSV = PROJECT_ROOT / "data" / "processed" / "splits.csv"
 DEFAULT_RAW_DIR = PROJECT_ROOT / "data" / "raw" / "training2017"
 DEFAULT_OUTPUT_JSON = PROJECT_ROOT / "reports" / "baseline_val_metrics.json"
+DEFAULT_MODEL_PATH = PROJECT_ROOT / "checkpoints" / "baseline_rf.joblib"
 
 
 def load_feature_matrix(
@@ -91,6 +93,8 @@ def main() -> None:
 
     pipeline = build_baseline_pipeline(seed=int(config["seed"]))
     pipeline.fit(x_train, y_train)
+    DEFAULT_MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(pipeline, DEFAULT_MODEL_PATH)
     y_pred = pipeline.predict(x_val)
 
     metrics = compute_classification_metrics(y_val, y_pred)

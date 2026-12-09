@@ -1,0 +1,217 @@
+{
+  "total_records": 1280,
+  "total_errors": 234,
+  "overall_error_rate_pct": 18.2812,
+  "confusion_pairs": [
+    {
+      "true_label": "O",
+      "pred_label": "N",
+      "count": 118,
+      "share_of_errors_pct": 50.427350427350426
+    },
+    {
+      "true_label": "N",
+      "pred_label": "O",
+      "count": 44,
+      "share_of_errors_pct": 18.803418803418804
+    },
+    {
+      "true_label": "O",
+      "pred_label": "A",
+      "count": 18,
+      "share_of_errors_pct": 7.6923076923076925
+    },
+    {
+      "true_label": "A",
+      "pred_label": "O",
+      "count": 17,
+      "share_of_errors_pct": 7.264957264957266
+    },
+    {
+      "true_label": "~",
+      "pred_label": "N",
+      "count": 17,
+      "share_of_errors_pct": 7.264957264957266
+    },
+    {
+      "true_label": "O",
+      "pred_label": "~",
+      "count": 4,
+      "share_of_errors_pct": 1.7094017094017095
+    },
+    {
+      "true_label": "~",
+      "pred_label": "O",
+      "count": 4,
+      "share_of_errors_pct": 1.7094017094017095
+    },
+    {
+      "true_label": "A",
+      "pred_label": "N",
+      "count": 3,
+      "share_of_errors_pct": 1.282051282051282
+    },
+    {
+      "true_label": "N",
+      "pred_label": "A",
+      "count": 3,
+      "share_of_errors_pct": 1.282051282051282
+    },
+    {
+      "true_label": "N",
+      "pred_label": "~",
+      "count": 3,
+      "share_of_errors_pct": 1.282051282051282
+    },
+    {
+      "true_label": "A",
+      "pred_label": "~",
+      "count": 2,
+      "share_of_errors_pct": 0.8547008547008548
+    },
+    {
+      "true_label": "~",
+      "pred_label": "A",
+      "count": 1,
+      "share_of_errors_pct": 0.4273504273504274
+    }
+  ],
+  "by_duration": [
+    {
+      "bucket": "<15s",
+      "count": 63,
+      "accuracy": 0.8412698412698413,
+      "error_rate_pct": 15.873015873015872
+    },
+    {
+      "bucket": "15-35s",
+      "count": 1024,
+      "accuracy": 0.826171875,
+      "error_rate_pct": 17.3828125
+    },
+    {
+      "bucket": "35-45s",
+      "count": 38,
+      "accuracy": 0.7894736842105263,
+      "error_rate_pct": 21.052631578947366
+    },
+    {
+      "bucket": ">45s",
+      "count": 155,
+      "accuracy": 0.7548387096774194,
+      "error_rate_pct": 24.51612903225806
+    }
+  ],
+  "high_confidence_errors": [
+    {
+      "record_id": "A08320",
+      "true_label": "O",
+      "pred_label": "A",
+      "prob_N": 0.004130341112613678,
+      "prob_O": 0.02074037492275238,
+      "prob_A": 0.9678936004638672,
+      "prob_noisy": 0.007235705852508545,
+      "correct": false,
+      "confidence": 0.9678936004638672
+    },
+    {
+      "record_id": "A02960",
+      "true_label": "N",
+      "pred_label": "O",
+      "prob_N": 0.02239695005118847,
+      "prob_O": 0.9523735046386719,
+      "prob_A": 0.01825818046927452,
+      "prob_noisy": 0.006971343420445919,
+      "correct": false,
+      "confidence": 0.9523735046386719
+    },
+    {
+      "record_id": "A06299",
+      "true_label": "O",
+      "pred_label": "A",
+      "prob_N": 0.007683474570512772,
+      "prob_O": 0.04155055806040764,
+      "prob_A": 0.9436709880828857,
+      "prob_noisy": 0.007094939239323139,
+      "correct": false,
+      "confidence": 0.9436709880828857
+    },
+    {
+      "record_id": "A03286",
+      "true_label": "N",
+      "pred_label": "O",
+      "prob_N": 0.01934841088950634,
+      "prob_O": 0.9430630207061768,
+      "prob_A": 0.021001514047384262,
+      "prob_noisy": 0.016587024554610252,
+      "correct": false,
+      "confidence": 0.9430630207061768
+    },
+    {
+      "record_id": "A02098",
+      "true_label": "N",
+      "pred_label": "O",
+      "prob_N": 0.02886563539505005,
+      "prob_O": 0.9400331974029541,
+      "prob_A": 0.021709082648158073,
+      "prob_noisy": 0.00939207337796688,
+      "correct": false,
+      "confidence": 0.9400331974029541
+    },
+    {
+      "record_id": "A04201",
+      "true_label": "A",
+      "pred_label": "O",
+      "prob_N": 0.03344186395406723,
+      "prob_O": 0.9378235340118408,
+      "prob_A": 0.021758779883384705,
+      "prob_noisy": 0.006975782569497824,
+      "correct": false,
+      "confidence": 0.9378235340118408
+    },
+    {
+      "record_id": "A06819",
+      "true_label": "N",
+      "pred_label": "O",
+      "prob_N": 0.019794082269072533,
+      "prob_O": 0.9337401390075684,
+      "prob_A": 0.034254290163517,
+      "prob_noisy": 0.012211577966809273,
+      "correct": false,
+      "confidence": 0.9337401390075684
+    },
+    {
+      "record_id": "A00326",
+      "true_label": "O",
+      "pred_label": "A",
+      "prob_N": 0.012906055897474289,
+      "prob_O": 0.06463602185249329,
+      "prob_A": 0.917160153388977,
+      "prob_noisy": 0.005297877825796604,
+      "correct": false,
+      "confidence": 0.917160153388977
+    },
+    {
+      "record_id": "A01772",
+      "true_label": "~",
+      "pred_label": "O",
+      "prob_N": 0.047107942402362823,
+      "prob_O": 0.9061622023582458,
+      "prob_A": 0.026271790266036987,
+      "prob_noisy": 0.020458072423934937,
+      "correct": false,
+      "confidence": 0.9061622023582458
+    },
+    {
+      "record_id": "A03917",
+      "true_label": "N",
+      "pred_label": "O",
+      "prob_N": 0.08332060277462006,
+      "prob_O": 0.9038498401641846,
+      "prob_A": 0.004129049833863974,
+      "prob_noisy": 0.008700532838702202,
+      "correct": false,
+      "confidence": 0.9038498401641846
+    }
+  ]
+}

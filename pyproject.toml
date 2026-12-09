@@ -18,6 +18,7 @@ dependencies = [
     "pyyaml>=6.0",
     "tqdm>=4.67",
     "ipykernel>=6.29",
+    "streamlit>=1.40",
 ]
 
 [project.optional-dependencies]
