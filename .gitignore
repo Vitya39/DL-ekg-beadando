@@ -237,4 +237,6 @@ checkpoints/
 mlruns/
 wandb/
 .zed/
+reports/apple_watch_predictions.json
+
 
