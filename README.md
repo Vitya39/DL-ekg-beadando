@@ -3,7 +3,7 @@
 *Készítette: Nagy Viktor*
 
 > [!WARNING]
-> projekt csak oktatási céllal készült, diagnosztizálásra nem alkalmazható!
+> A projekt csak oktatási céllal készült, diagnosztizálásra nem alkalmazható!
 
 NJE Mély tanulás gyakorlati beadandó — egyvezetékes EKG-felvételek automatikus ritmusosztályozása (pitvarfibrilláció detektálás) PyTorch alapú neurális hálózatokkal, független belső teszteléssel, hibaelemzéssel, Grad-CAM interpretálhatósággal és Apple Watch külső kiértékeléssel.
 
@@ -196,21 +196,21 @@ python -m venv .venv
 pip install -r requirements.txt
 
 # 2. Adatok letöltése és train/val/test felosztás
-python scripts/download_data.py
-python scripts/prepare_splits.py
+python .\scripts\download_data.py
+python .\scripts\prepare_splits.py
 
 # 3. Modellek tanítása és validációs kísérletek
-python scripts/train_baseline.py
-python scripts/train_cnn1d.py
-python scripts/train_resnet_bigru.py
-python scripts/train_spectrogram_resnet18.py
-python scripts/run_experiments.py
+python .\scripts\train_baseline.py
+python .\scripts\train_cnn1d.py
+python .\scripts\train_resnet_bigru.py
+python .\scripts\train_spectrogram_resnet18.py
+python .\scripts\run_experiments.py
 
 # 4. Végső tesztkiértékelés, hibaelemzés, Grad-CAM és Apple Watch teszt
-python scripts/evaluate_test.py
-python scripts/analyze_errors.py
-python scripts/run_gradcam.py
-python scripts/predict_apple_watch.py
+python .\scripts\evaluate_test.py
+python .\scripts\analyze_errors.py
+python .\scripts\run_gradcam.py
+python .\scripts\predict_apple_watch.py
 
 # 5. Interaktív webes felület
 .\.venv\Scripts\streamlit.exe run app.py
