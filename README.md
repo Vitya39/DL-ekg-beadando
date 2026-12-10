@@ -213,7 +213,7 @@ python scripts/run_gradcam.py
 python scripts/predict_apple_watch.py
 
 # 5. Interaktív webes felület
-streamlit run app.py
+.\.venv\Scripts\streamlit.exe run app.py
 ```
 
 ---
