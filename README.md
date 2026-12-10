@@ -147,7 +147,7 @@ A [app.py](app.py) két élő bemeneti forrással teszi kipróbálhatóvá mind 
 2. **PhysioNet teszthalmaz (`test`):** a független `test` felosztás (`1 280` rekord) böngészése osztályszűrővel (`A`, `N`, `O`, `~`) és élő modellkiértékeléssel + opcionális 1D/2D Grad-CAM-mel.
 
 ```powershell
-streamlit run app.py
+.\.venv\Scripts\streamlit.exe run app.py
 ```
 
 ---
